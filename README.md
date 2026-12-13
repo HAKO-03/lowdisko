@@ -49,6 +49,13 @@ Es una vuelta completa, pensada para repetirse en loop.
 - Necesita internet, porque usa [Three.js](https://threejs.org/).
 - Las tapas de ejemplo son de *Unhappy Refrain* de wowaka. Son de sus autores, no nuestras.
 
+## Seguime
+
+Ahí podés ver los videos donde uso estas animaciones.
+
+- **YouTube:** [@elpibecaja03](https://youtube.com/@elpibecaja03)
+- **X:** [@elpibecaja03](https://x.com/elpibecaja03)
+
 ## Ideas y errores
 
 ¿Algo se rompió o se te ocurre una mejora? Contalo en [Issues](https://github.com/HAKO-03/lowdisko/issues). Si es un error, sumá qué navegador usás.

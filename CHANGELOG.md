@@ -1,11 +1,17 @@
-# Cambios
+# Changelog
 
-## 1.0 (13/12/2026)
+## 1.1 (2026-12-13)
 
-Primera versión publicada.
+- Layout for phones.
+- The app and the repo are now in English.
+- The downloaded video is now called lowdisko_loop.
 
-- Caja 3D en formato CD, juego o vinilo.
-- Tapa, contratapa y etiqueta propias.
-- Pixelado y bordes serruchados tipo consola vieja.
-- Temas: revista oscura, revista clara y afiche.
-- Grabación de una vuelta completa en loop.
+## 1.0 (2026-12-13)
+
+First public version.
+
+- 3D case in CD, game or vinyl format.
+- Your own front cover, back cover and sticker.
+- Old-console pixelation and jagged edges.
+- Themes: dark magazine, light magazine and poster.
+- Records one full spin as a loop.

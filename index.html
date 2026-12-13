@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -104,55 +104,84 @@
   /* con el menú abierto, la vista se corre para que el disco quede en el medio del espacio libre (no afecta al video) */
   canvas#view { transition: left .55s cubic-bezier(.4,1.2,.5,1); }
   body:not(.closed):not(.hidden):not(.collapsed) canvas#view { left: calc(50% + 170px); }
+  /* teléfono en vertical: vista arriba y panel abajo */
+  @media (max-width: 700px) and (orientation: portrait) {
+    html, body { font-size: 14px; }
+    :root { --vista: min(84.375vw, 42vh); }
+    body.revista { background-position: -22px 0 !important; background-size: calc(100% + 22px) 100% !important; }
+    /* la vista se agranda y recorta los costados del fondo; el video sale completo */
+    canvas#view, body:not(.closed):not(.hidden):not(.collapsed) canvas#view { left: 50%; top: 0; width: calc(var(--vista) * 1.7778); height: var(--vista); transform: translateX(-50%); outline: 0; }
+    body.closed canvas#view, body.hidden canvas#view { top: calc(50% - var(--vista) / 2); }
+    canvas#view { transition: top .55s cubic-bezier(.4,1.2,.5,1); }
+    #panel { left: 8px !important; right: 8px; top: calc(var(--vista) + 8px) !important; bottom: 8px; width: auto; max-height: none; }
+    body.collapsed #panel { bottom: auto; }
+    #titlebar { cursor: default; touch-action: auto; }
+    #titlebar button { width: 36px; height: 36px; font-size: 18px; }
+    #content { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    #panel label, .row, #status { font-size: 14px; }
+    legend { font-size: 14px; }
+    #panel select { min-height: 40px; font-size: 16px; }
+    #panel input[type=range] { height: 34px; }
+    #panel input[type=checkbox] { width: 22px; height: 22px; }
+    #panel input[type=color] { width: 56px; height: 40px; }
+    #panel #content button, #panel ::file-selector-button { min-height: 40px; font-size: 14px; }
+    /* sin teclado no habría forma de volver: se usa la O */
+    #panel #content #hide { display: none; }
+    #opener { transition: left .6s cubic-bezier(.4,1.3,.5,1), top .6s cubic-bezier(.4,1.3,.5,1); }
+    body.closed #opener { left: 24px !important; top: calc(100% - 72px) !important; }
+  }
+  .filepick { display: flex; align-items: center; gap: 6px; margin-top: 3px; min-width: 0; }
+  .filepick button { flex: none; }
+  .filepick small { font-size: 1em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 </head>
 <body>
 <canvas id="view"></canvas>
-<button id="opener" title="Cerrar menú" aria-label="Cerrar menú"></button>
+<button id="opener" title="Close menu" aria-label="Close menu"></button>
 <div id="panel">
-  <div id="titlebar"><span class="brand"></span><button id="minimize" title="Minimizar">_</button><button id="close" title="Cerrar">×</button></div>
+  <div id="titlebar"><span class="brand"></span><button id="minimize" title="Minimize">_</button><button id="close" title="Close">×</button></div>
   <div class="checker"></div>
   <div id="content">
-    <fieldset><legend>Imágenes</legend>
-      <label>Tapa <input type="file" id="fFront" accept="image/*"></label>
-      <label>Contratapa <input type="file" id="fBack" accept="image/*"></label>
-      <label>Etiqueta adhesiva <input type="file" id="fSticker" accept="image/*"></label>
-      <div class="row"><button id="noSticker">Etiqueta original</button></div>
+    <fieldset><legend>Images</legend>
+      <label>Front cover <input type="file" id="fFront" accept="image/*"></label>
+      <label>Back cover <input type="file" id="fBack" accept="image/*"></label>
+      <label>Sticker <input type="file" id="fSticker" accept="image/*"></label>
+      <div class="row"><button id="noSticker">Original sticker</button></div>
     </fieldset>
-    <fieldset><legend>Caja</legend>
-      <label>Formato
-        <select id="shape"><option value="cd">CD cuadrada (1:1)</option><option value="game">Juego vertical (1:1.4)</option><option value="vinyl">Vinilo 12" (disco asomando)</option></select>
+    <fieldset><legend>Case</legend>
+      <label>Format
+        <select id="shape"><option value="cd">Square CD (1:1)</option><option value="game">Tall game case (1:1.4)</option><option value="vinyl">12" vinyl (record peeking out)</option></select>
       </label>
       <div id="vinylOpts" hidden>
-        <label>Centro del disco <input type="file" id="fLabel" accept="image/*"></label>
-        <label>Disco asomando: <b id="outOut"></b><input type="range" id="out" min="0" max="75" step="1" value="58"></label>
+        <label>Record center <input type="file" id="fLabel" accept="image/*"></label>
+        <label>Record showing: <b id="outOut"></b><input type="range" id="out" min="0" max="75" step="1" value="58"></label>
       </div>
-      <label>Ajuste de imagen
-        <select id="fit"><option value="auto">Automático</option><option value="contain">Completa</option><option value="cover">Llenar (recorta)</option><option value="stretch">Estirar</option></select>
+      <label>Image fit
+        <select id="fit"><option value="auto">Automatic</option><option value="contain">Fit whole image</option><option value="cover">Fill (crops)</option><option value="stretch">Stretch</option></select>
       </label>
-      <label>Pixelado N64: <b id="pixOut"></b><input type="range" id="pix" min="0" max="3" step="1" value="2"></label>
-      <label>Bordes de sierra (estilo PS2)
-        <select id="jaggy"><option value="0">Apagado</option><option value="720">Suave</option><option value="448" selected>PS2 (448 líneas)</option><option value="240">Fuerte</option></select>
+      <label>N64 pixelation: <b id="pixOut"></b><input type="range" id="pix" min="0" max="3" step="1" value="2"></label>
+      <label>Jagged edges (PS2 style)
+        <select id="jaggy"><option value="0">Off</option><option value="720">Soft</option><option value="448" selected>PS2 (448 lines)</option><option value="240">Strong</option></select>
       </label>
-      <div class="row">Plástico <input type="color" id="plastic"><button id="autoColor">Auto</button></div>
+      <div class="row">Plastic <input type="color" id="plastic"><button id="autoColor">Auto</button></div>
     </fieldset>
-    <fieldset><legend>Animación</legend>
-      <label>Una vuelta cada <b id="speedOut"></b><input type="range" id="speed" min="2" max="16" step="0.5" value="6"></label>
-      <label>Inclinación: <b id="tiltOut"></b><input type="range" id="tilt" min="-35" max="35" step="1" value="10"></label>
+    <fieldset><legend>Animation</legend>
+      <label>One spin every <b id="speedOut"></b><input type="range" id="speed" min="2" max="16" step="0.5" value="6"></label>
+      <label>Tilt: <b id="tiltOut"></b><input type="range" id="tilt" min="-35" max="35" step="1" value="10"></label>
     </fieldset>
-    <fieldset><legend>Sombra</legend>
-      <label><input type="checkbox" id="shadowOn"> Sombra circular</label>
-      <label>Intensidad<input type="range" id="shadowAlpha" min="0.1" max="0.8" step="0.05" value="0.35"></label>
+    <fieldset><legend>Shadow</legend>
+      <label><input type="checkbox" id="shadowOn"> Round shadow</label>
+      <label>Strength<input type="range" id="shadowAlpha" min="0.1" max="0.8" step="0.05" value="0.35"></label>
     </fieldset>
-    <fieldset><legend>Fondo</legend>
-      <label>Tema
-        <select id="theme"><option value="oscura">Revista oscura</option><option value="revista">Revista clara</option><option value="afiche">Afiche (azul)</option></select>
+    <fieldset><legend>Background</legend>
+      <label>Theme
+        <select id="theme"><option value="oscura">Dark magazine</option><option value="revista">Light magazine</option><option value="afiche">Poster (blue)</option></select>
       </label>
-      <label>Imagen propia <input type="file" id="fBg" accept="image/*"></label>
-      <div class="row">Color <input type="color" id="bg" value="#00ff00"><button id="greenBg">Verde chroma</button><button id="posterBg">Afiche</button></div>
+      <label>Your own image <input type="file" id="fBg" accept="image/*"></label>
+      <div class="row">Color <input type="color" id="bg" value="#00ff00"><button id="greenBg">Chroma green</button><button id="posterBg">Poster</button></div>
     </fieldset>
-    <button class="wide" id="record">Grabar Loop (1 vuelta completa)</button>
-    <button class="wide" id="hide">Ocultar controles (H)</button>
+    <button class="wide" id="record">Record loop (1 full spin)</button>
+    <button class="wide" id="hide">Hide controls (H)</button>
     <div id="status"></div>
   </div>
 </div>
@@ -390,8 +419,11 @@ function startRecording() {
   if (recording) return;
   const types = ["video/mp4;codecs=avc1.640028", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
   const type = window.MediaRecorder && types.find(t => MediaRecorder.isTypeSupported(t));
-  if (!type) { $("status").textContent = "Este navegador no permite grabar. Probá con Chrome o Edge."; return; }
-  const stream = canvas.captureStream(0);
+  if (!type) { $("status").textContent = "This browser can't record. Try Chrome or Edge."; return; }
+  let stream = canvas.captureStream(0);
+  const first = stream.getVideoTracks()[0];
+  const manual = first.requestFrame ? first : stream.requestFrame ? stream : null;
+  if (!manual) stream = canvas.captureStream(60);
   const recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 16000000 });
   const chunks = [];
   recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
@@ -399,16 +431,16 @@ function startRecording() {
     const url = URL.createObjectURL(new Blob(chunks, { type }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "caja_360." + (type.startsWith("video/mp4") ? "mp4" : "webm");
+    a.download = "lowdisko_loop." + (type.startsWith("video/mp4") ? "mp4" : "webm");
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     stream.getTracks().forEach(t => t.stop());
     document.body.classList.toggle("hidden", recording.wasHidden);
     recording = null;
-    $("status").textContent = "Listo: se descargó " + a.download;
+    $("status").textContent = "Done: downloaded " + a.download;
   };
   const seconds = Number($("speed").value);
-  recording = { recorder, track: stream.getVideoTracks()[0], total: Math.round(seconds * 60), frame: -1, start: null, from: angle, wasHidden: document.body.classList.contains("hidden") };
+  recording = { recorder, track: manual || { requestFrame() {} }, total: Math.round(seconds * 60), frame: -1, start: null, from: angle, wasHidden: document.body.classList.contains("hidden") };
   document.body.classList.add("hidden");
   recorder.start();
 }
@@ -585,10 +617,10 @@ function poster() {
   dots(120, 480, 190, 70, 17, 3, AZUL);
   circle(1090, 130, 44, "#fff", AZUL, 3);
   for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) text("×", 1082 + i * 22, 138 + j * 22, "bold 26px monospace", AZUL);
-  tag("LADO A", 150, 190); tag("LOOP 360°", 1190, 200); tag("PIXEL", 700, 130);
+  tag("SIDE A", 150, 190); tag("LOOP 360°", 1190, 200); tag("PIXEL", 700, 130);
   for (const [x, y] of [[110, 420], [700, 1010], [1440, 130], [1850, 430], [820, 80]]) text("{+}", x, y, "bold 30px monospace", AZUL);
-  text("girando en loop,", 150, 1035, 'italic 34px "Times New Roman", serif', "#101018");
-  text("una vuelta a la vez", 405, 1035, 'italic 34px "Times New Roman", serif', "#101018");
+  text("spinning on loop,", 150, 1035, 'italic 34px "Times New Roman", serif', "#101018");
+  text("one turn at a time", 405, 1035, 'italic 34px "Times New Roman", serif', "#101018");
 
   // grano
   for (let i = 0; i < 9000; i++) rect((i * 733) % 1920, (i * 397 + (i % 13) * 71) % 1080, 2, 2, "rgba(16,16,24,.07)");
@@ -610,7 +642,7 @@ function showBackground(source) {
   document.body.style.background = "";
 }
 function setColor(hex) { $("bg").value = hex; bgMode = "color"; showBackground(hex); }
-function preset(mode, source) { bgMode = mode; $("fBg").value = ""; showBackground(source); }
+function preset(mode, source) { bgMode = mode; $("fBg").value = ""; const name = $("fBg").parentElement.querySelector(".filepick small"); if (name) name.textContent = "No file chosen"; showBackground(source); }
 $("bg").oninput = e => setColor(e.target.value);
 $("greenBg").onclick = () => setColor("#00ff00");
 $("posterBg").onclick = () => preset("poster", currentPoster());
@@ -677,12 +709,12 @@ $("close").onclick = () => document.body.classList.add("closed");
 $("opener").onclick = () => {
   const closed = document.body.classList.toggle("closed");
   if (!closed) document.body.classList.remove("collapsed");
-  $("opener").title = closed ? "Abrir menú" : "Cerrar menú";
+  $("opener").title = closed ? "Open menu" : "Close menu";
   $("opener").setAttribute("aria-label", $("opener").title);
 };
 
 $("titlebar").onpointerdown = e => {
-  if (e.target.tagName === "BUTTON") return;
+  if (e.target.tagName === "BUTTON" || matchMedia("(max-width: 700px) and (orientation: portrait)").matches) return;
   const box = panel.getBoundingClientRect(), dx = e.clientX - box.left, dy = e.clientY - box.top, bar = e.currentTarget;
   bar.setPointerCapture(e.pointerId);
   bar.onpointermove = m => {
@@ -694,6 +726,13 @@ $("titlebar").onpointerdown = e => {
 };
 
 
+for (const input of document.querySelectorAll("#panel input[type=file]")) {
+  const row = document.createElement("span"), pick = document.createElement("button"), name = document.createElement("small");
+  row.className = "filepick"; pick.type = "button"; pick.textContent = "Choose file"; name.textContent = "No file chosen";
+  row.append(pick, name); input.after(row); input.hidden = true;
+  pick.onclick = () => input.click();
+  input.addEventListener("change", () => name.textContent = input.files[0]?.name ?? "No file chosen");
+}
 refreshLabels();
 Promise.all([setImage("front", DEFAULT_FRONT), setImage("back", DEFAULT_BACK), setImage("label", DEFAULT_LABEL)]);
 requestAnimationFrame(tick);

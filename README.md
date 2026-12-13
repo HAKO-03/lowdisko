@@ -1,67 +1,67 @@
 # LowDisK 💿
 
-Poné tu tapa, miralo girar y llevate el video. Así de una.
+Drop in your cover, watch it spin and take the video with you. That easy.
 
-### 👉 [Probalo acá](https://hako-03.github.io/lowdisko/)
+### 👉 [Try it here](https://hako-03.github.io/lowdisko/)
 
-![La caja girando](giro.gif)
+![The case spinning](spin.gif)
 
-## ¿Por qué existe?
+## Why does it exist?
 
-En mis videos uso seguido este tipo de animaciones y armarlas cada vez era un laburo. Así que creé LowDisKO para facilitármelo: cargo las imágenes, grabo la vuelta y ya tengo el clip.
+I use this kind of animation a lot in my videos, and building it every time was a chore. So I made LowDisKO to make it easier for myself: I load the images, record one spin and the clip is ready.
 
-Si a vos también te sirve, usalo.
+If it helps you too, use it.
 
-## ¿Qué es esto?
+## What is it?
 
-Una página para armar la caja de un disco en 3D, con esa onda pixelada de consola vieja: low-poly, texturas con píxeles a la vista y los bordes serruchados tipo PS2.
+A page that builds a 3D disc case with that pixelated old-console vibe: low-poly, visible texture pixels and jagged PS2-style edges.
 
-No tenés que instalar nada. Entrás y listo.
+Nothing to install. Just open it.
 
-![Así se ve la página](captura.png)
+![What the page looks like](screenshot.png)
 
-## ¿Qué podés hacer?
+## What can you do?
 
-- **Poner tus imágenes:** tapa, contratapa y la etiqueta adhesiva.
-- **Elegir el formato:** CD, caja de juego o vinilo con el disco asomando.
-- **Jugar con el look:** cuánto se pixela, qué tan serruchados quedan los bordes y el color del plástico.
-- **Manejar el movimiento:** velocidad, inclinación y, si querés, una sombrita abajo.
-- **Cambiar el fondo:** revista oscura (la que viene), revista clara, afiche azul, un color, verde chroma o una imagen tuya.
+- **Use your own images:** front cover, back cover and sticker.
+- **Pick a format:** CD, game case or vinyl with the record peeking out.
+- **Play with the look:** how pixelated it gets, how jagged the edges are and the plastic color.
+- **Control the motion:** speed, tilt and, if you want, a little shadow underneath.
+- **Change the background:** dark magazine (the default), light magazine, blue poster, a solid color, chroma green or your own image.
 
-## ¿Cómo saco el video?
+## How do I get the video?
 
-1. Cargá tus imágenes.
-2. Acomodalo como te guste.
-3. Tocá **Grabar Loop**.
-4. Esperá una vuelta sin cambiar de pestaña. El video se descarga solo.
+1. Load your images.
+2. Set it up the way you like.
+3. Hit **Record loop**.
+4. Wait for one full spin without switching tabs. The video downloads on its own.
 
-Es una vuelta completa, pensada para repetirse en loop.
+It's exactly one spin, made to loop.
 
-## Atajos
+## Shortcuts
 
-- **La O del logo:** abre y cierra el menú.
-- **Tecla H:** esconde los controles.
+- **The O in the logo:** opens and closes the menu.
+- **H key:** hides the controls.
 
-## Para que sepas
+## Good to know
 
-- Tus imágenes no se suben a ningún lado: se procesan en tu navegador.
-- Está pensado para compu. En el celu todavía no lo probamos.
-- Necesita internet, porque usa [Three.js](https://threejs.org/).
-- Las tapas de ejemplo son de *Unhappy Refrain* de wowaka. Son de sus autores, no nuestras.
+- Your images aren't uploaded anywhere: everything runs in your browser.
+- It works on desktop and has a phone layout. It hasn't been tested on a real phone yet.
+- It needs an internet connection, since it uses [Three.js](https://threejs.org/).
+- The sample covers are from *Unhappy Refrain* by wowaka. They belong to their authors, not to me.
 
-## Seguime
+## Follow me
 
-Ahí podés ver los videos donde uso estas animaciones.
+That's where you can see the videos that use these animations.
 
 - **YouTube:** [@elpibecaja03](https://youtube.com/@elpibecaja03)
 - **X:** [@elpibecaja03](https://x.com/elpibecaja03)
 
-## Ideas y errores
+## Ideas and bugs
 
-¿Algo se rompió o se te ocurre una mejora? Contalo en [Issues](https://github.com/HAKO-03/lowdisko/issues). Si es un error, sumá qué navegador usás.
+Something broke, or you've got an idea? Tell me in [Issues](https://github.com/HAKO-03/lowdisko/issues). If it's a bug, mention your browser.
 
-## Licencia
+## License
 
-El código es [MIT](LICENSE): usalo, cambialo y compartilo. Las imágenes de ejemplo no entran en la licencia.
+The code is [MIT](LICENSE): use it, change it, share it. The sample images aren't covered by the license.
 
-Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
+Changes between versions are in [CHANGELOG.md](CHANGELOG.md).

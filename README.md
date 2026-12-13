@@ -4,13 +4,21 @@ Poné tu tapa, miralo girar y llevate el video. Así de una.
 
 ### 👉 [Probalo acá](https://hako-03.github.io/lowdisko/)
 
-![Captura de LowDisKO](captura.png)
+![La caja girando](giro.gif)
+
+## ¿Por qué existe?
+
+En mis videos uso seguido este tipo de animaciones y armarlas cada vez era un laburo. Así que creé LowDisKO para facilitármelo: cargo las imágenes, grabo la vuelta y ya tengo el clip.
+
+Si a vos también te sirve, usalo.
 
 ## ¿Qué es esto?
 
 Una página para armar la caja de un disco en 3D, con esa onda pixelada de consola vieja: low-poly, texturas con píxeles a la vista y los bordes serruchados tipo PS2.
 
 No tenés que instalar nada. Entrás y listo.
+
+![Así se ve la página](captura.png)
 
 ## ¿Qué podés hacer?
 
@@ -40,3 +48,13 @@ Es una vuelta completa, pensada para repetirse en loop.
 - Está pensado para compu. En el celu todavía no lo probamos.
 - Necesita internet, porque usa [Three.js](https://threejs.org/).
 - Las tapas de ejemplo son de *Unhappy Refrain* de wowaka. Son de sus autores, no nuestras.
+
+## Ideas y errores
+
+¿Algo se rompió o se te ocurre una mejora? Contalo en [Issues](https://github.com/HAKO-03/lowdisko/issues). Si es un error, sumá qué navegador usás.
+
+## Licencia
+
+El código es [MIT](LICENSE): usalo, cambialo y compartilo. Las imágenes de ejemplo no entran en la licencia.
+
+Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).

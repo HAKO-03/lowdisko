@@ -1,4 +1,4 @@
-# LowDisKO 💿
+# LowDisK 💿
 
 Poné tu tapa, miralo girar y llevate el video. Así de una.
 

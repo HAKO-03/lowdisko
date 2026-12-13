@@ -3,6 +3,7 @@
 ## 1.1 (2026-12-13)
 
 - Layout for phones.
+- Typewriter font.
 - The app and the repo are now in English.
 - The downloaded video is now called lowdisko_loop.
 

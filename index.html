@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LowDisKO</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,700&display=swap">
 <style>
   :root { --azul: #0a14d6; --azul2: #8f97ee; --papel: #f1f1f5; --tinta: #101018; --serif: "Times New Roman", Georgia, serif; --mono: "Courier New", monospace; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -133,6 +135,8 @@
   .filepick { display: flex; align-items: center; gap: 6px; margin-top: 3px; min-width: 0; }
   .filepick button { flex: none; }
   .filepick small { font-size: 1em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* tipografía de máquina de escribir en toda la página */
+  body, body.revista, #panel, #panel *, #panel ::file-selector-button, body.revista #panel #content #record { font-family: "Courier Prime", "Courier New", monospace; }
 </style>
 </head>
 <body>
@@ -537,7 +541,7 @@ function pixelCD(n = 24, ink = "#0a14d6") {
 }
 
 function logoCanvas(px, ink = "#0a14d6") {
-  const font = `bold ${px}px ${theme === "revista" ? "Helvetica, Arial, sans-serif" : '"Times New Roman", Georgia, serif'}`;
+  const font = `bold ${px}px "Courier Prime", "Courier New", monospace`;
   const probe = newCanvas(1, 1).getContext("2d");
   probe.font = font;
   const textW = Math.ceil(probe.measureText("LowDisK").width), cd = theme === "revista" ? 13 * Math.max(1, Math.round(px * 0.76 / 13)) : Math.round(px * 0.72);
@@ -733,6 +737,8 @@ for (const input of document.querySelectorAll("#panel input[type=file]")) {
   pick.onclick = () => input.click();
   input.addEventListener("change", () => name.textContent = input.files[0]?.name ?? "No file chosen");
 }
+// cuando llega la fuente, se vuelve a dibujar el logo
+document.fonts?.load('bold 36px "Courier Prime"').then(() => applyTheme($("theme").value)).catch(() => {});
 refreshLabels();
 Promise.all([setImage("front", DEFAULT_FRONT), setImage("back", DEFAULT_BACK), setImage("label", DEFAULT_LABEL)]);
 requestAnimationFrame(tick);

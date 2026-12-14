@@ -34,7 +34,7 @@ Nothing to install. Just open it.
 1. Choose what spins.
 2. Load your images and set it up the way you like.
 3. Hit **Record loop**.
-4. Wait for one full spin without switching tabs. The video downloads on its own.
+4. Wait while it renders. An MP4 (1080p, 60 fps) downloads on its own. In browsers that can't build it, you may get a WebM instead: keep the tab open while it records.
 
 It's exactly one spin, made to loop.
 

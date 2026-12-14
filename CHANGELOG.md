@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4 (2026-12-14)
+
+- New VHS box: wrinkled plastic wrap, printed spine, back panel with barcode and a round badge.
+
 ## 1.3 (2026-12-14)
 
 - New objects: loose CD, MP3 player, Polaroid, cassette, VHS box and VHS tape.

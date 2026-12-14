@@ -1,4 +1,4 @@
-# LowDisK 💿
+# LowMedia 💿
 
 Drop in your cover, watch it spin and take the video with you. That easy.
 
@@ -8,7 +8,7 @@ Drop in your cover, watch it spin and take the video with you. That easy.
 
 ## Why does it exist?
 
-I use this kind of animation a lot in my videos, and building it every time was a chore. So I made LowDisKO to make it easier for myself: I load the images, record one spin and the clip is ready.
+I use this kind of animation a lot in my videos, and building it every time was a chore. So I made LowMedia to make it easier for myself: I load the images, record one spin and the clip is ready.
 
 If it helps you too, use it.
 
@@ -40,7 +40,7 @@ It's exactly one spin, made to loop.
 
 ## Shortcuts
 
-- **The O in the logo:** opens and closes the menu.
+- **The CD in the logo:** opens and closes the menu.
 - **H key:** hides the controls.
 
 ## Good to know

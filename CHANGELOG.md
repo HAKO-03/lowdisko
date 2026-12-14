@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7 (2026-12-14)
+
+- Always saves MP4, also in browsers without their own H.264 encoder (like Firefox from the Microsoft Store). No more WebM.
+
 ## 1.6 (2026-12-14)
 
 - The loop is now rendered frame by frame into an MP4 (1080p, 60 fps), also in Firefox.

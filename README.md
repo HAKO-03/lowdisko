@@ -14,7 +14,7 @@ If it helps you too, use it.
 
 ## What is it?
 
-A page that builds a 3D disc case with that pixelated old-console vibe: low-poly, visible texture pixels and jagged PS2-style edges.
+A page that builds a 3D spinning object, from a CD case to a VHS tape, with that pixelated old-console vibe: low-poly, visible texture pixels and jagged PS2-style edges.
 
 Nothing to install. Just open it.
 
@@ -22,16 +22,17 @@ Nothing to install. Just open it.
 
 ## What can you do?
 
-- **Use your own images:** front cover, back cover and sticker.
-- **Pick a format:** CD, game case or vinyl with the record peeking out.
+- **Pick what spins:** CD case, game case, vinyl, loose CD, MP3 player, Polaroid, cassette, VHS box or VHS tape.
+- **Use your own images:** front cover, back cover and sticker. The menu only asks for the ones your object uses.
+- **Write on it:** the Polaroid, the cassette and the VHS take your own text.
 - **Play with the look:** how pixelated it gets, how jagged the edges are and the plastic color.
-- **Control the motion:** speed, tilt and, if you want, a little shadow underneath.
-- **Change the background:** dark magazine (the default), light magazine, blue poster, dark poster, a solid color, chroma green or your own image.
+- **Control the motion:** speed, tilt and a float like an item in an old game, with its shadow on the floor.
+- **Change the background:** dark magazine (the default), light magazine, dark poster, a solid color, chroma green or your own image.
 
 ## How do I get the video?
 
-1. Load your images.
-2. Set it up the way you like.
+1. Choose what spins.
+2. Load your images and set it up the way you like.
 3. Hit **Record loop**.
 4. Wait for one full spin without switching tabs. The video downloads on its own.
 

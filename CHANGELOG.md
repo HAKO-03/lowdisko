@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3 (2026-12-14)
+
+- New objects: loose CD, MP3 player, Polaroid, cassette, VHS box and VHS tape.
+- Floating animation with a shadow on the floor.
+- The menu starts with the object and only asks for the images it uses.
+- Removed the blue poster theme.
+- Fixed the plastic color showing through the hinge side of the case.
+
 ## 1.2 (2026-12-13)
 
 - New dark poster theme with a simpler background.

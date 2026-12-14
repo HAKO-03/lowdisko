@@ -145,6 +145,9 @@
   body.oscura:not(.revista) .checker { background: repeating-conic-gradient(#8f97ee 0 25%, #171930 0 50%) 0 0 / 14px 14px; }
   body.oscura:not(.revista) legend, body.oscura:not(.revista) #panel #content #record { color: #0c0d18; }
   body.oscura:not(.revista) #content { scrollbar-color: #8f97ee #171930; }
+  #panel input[type=text] { width: 100%; margin-top: 3px; padding: 4px 8px; font: inherit; color: inherit; background: transparent; border: 1.5px solid var(--azul); }
+  @media (max-width: 700px) and (orientation: portrait) { #panel input[type=text] { min-height: 40px; font-size: 16px; } }
+  #panel [hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -154,23 +157,40 @@
   <div id="titlebar"><span class="brand"></span><button id="close" title="Close">×</button></div>
   <div class="checker"></div>
   <div id="content">
-    <fieldset><legend>Images</legend>
-      <label>Front cover <input type="file" id="fFront" accept="image/*"></label>
-      <label>Back cover <input type="file" id="fBack" accept="image/*"></label>
-      <label>Sticker <input type="file" id="fSticker" accept="image/*"></label>
-      <div class="row"><button id="noSticker">Original sticker</button></div>
-    </fieldset>
-    <fieldset><legend>Case</legend>
-      <label>Format
-        <select id="shape"><option value="cd">Square CD (1:1)</option><option value="game">Tall game case (1:1.4)</option><option value="vinyl">12" vinyl (record peeking out)</option></select>
+    <fieldset><legend>1. Object</legend>
+      <label>What spins?
+        <select id="shape"><option value="cd">Square CD (1:1)</option><option value="game">Tall game case (1:1.4)</option><option value="vinyl">12" vinyl (record peeking out)</option><option value="player">MP3 player (classic)</option><option value="polaroid">Polaroid</option><option value="cassette">Cassette</option><option value="vhsbox">VHS box</option><option value="vhs">VHS tape</option><option value="disc">CD disc (no case)</option></select>
       </label>
+      <div id="polaroidOpts" hidden><label>Polaroid text <input type="text" id="polaroidText" value="Your text" maxlength="32"></label></div>
+      <div id="tapeOpts" hidden>
+        <label>Tape title <input type="text" id="tapeTitle" value="My mixtape" maxlength="28"></label>
+        <label>Second line <input type="text" id="tapeSub" value="" maxlength="32"></label>
+        <label>Number <input type="text" id="tapeNum" value="06" maxlength="3"></label>
+        <div class="row">Stripe <input type="color" id="tapeColor" value="#3f74a8"></div>
+        <label class="row"><input type="checkbox" id="tapeArt"> Covers on the label</label>
+      </div>
+      <div id="vhsOpts" hidden>
+        <label>Video title <input type="text" id="vhsTitle" value="Home video" maxlength="26"></label>
+        <label>Subtitle <input type="text" id="vhsSub" value="Summer 2000" maxlength="30"></label>
+        <div class="row">Accent <input type="color" id="vhsColor" value="#d8423c"></div>
+      </div>
       <div id="vinylOpts" hidden>
-        <label>Record center <input type="file" id="fLabel" accept="image/*"></label>
         <label>Record showing: <b id="outOut"></b><input type="range" id="out" min="0" max="75" step="1" value="58"></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>2. Images</legend>
+      <label id="frontRow">Front cover <input type="file" id="fFront" accept="image/*"></label>
+      <label id="backRow">Back cover <input type="file" id="fBack" accept="image/*"></label>
+      <label id="centerRow" hidden>Record center <input type="file" id="fLabel" accept="image/*"></label>
+      <div id="stickerRow">
+        <label>Sticker <input type="file" id="fSticker" accept="image/*"></label>
+        <div class="row"><button id="noSticker">Original sticker</button></div>
       </div>
       <label>Image fit
         <select id="fit"><option value="auto">Automatic</option><option value="contain">Fit whole image</option><option value="cover">Fill (crops)</option><option value="stretch">Stretch</option></select>
       </label>
+    </fieldset>
+    <fieldset><legend>Look</legend>
       <label>N64 pixelation: <b id="pixOut"></b><input type="range" id="pix" min="0" max="3" step="1" value="2"></label>
       <label>Jagged edges (PS2 style)
         <select id="jaggy"><option value="0">Off</option><option value="720">Soft</option><option value="448" selected>PS2 (448 lines)</option><option value="240">Strong</option></select>
@@ -178,18 +198,20 @@
       <div class="row">Plastic <input type="color" id="plastic"><button id="autoColor">Auto</button></div>
     </fieldset>
     <fieldset><legend>Animation</legend>
+      <label class="row"><input type="checkbox" id="float" checked> Floating (game item)</label>
+      <label>Float height<input type="range" id="floatH" min="0.04" max="0.3" step="0.01" value="0.14"></label>
       <label>One spin every <b id="speedOut"></b><input type="range" id="speed" min="2" max="16" step="0.5" value="6"></label>
       <label>Tilt: <b id="tiltOut"></b><input type="range" id="tilt" min="-35" max="35" step="1" value="10"></label>
     </fieldset>
     <fieldset><legend>Shadow</legend>
-      <label><input type="checkbox" id="shadowOn"> Round shadow</label>
+      <label><input type="checkbox" id="shadowOn" checked> Round shadow</label>
       <label>Strength<input type="range" id="shadowAlpha" min="0.1" max="0.8" step="0.05" value="0.35"></label>
     </fieldset>
     <fieldset><legend>Background</legend>
       <label>Theme
-        <select id="theme"><option value="oscura">Dark magazine</option><option value="revista">Light magazine</option><option value="afiche">Poster (blue)</option><option value="afiche-oscuro">Dark poster</option></select>
+        <select id="theme"><option value="oscura">Dark magazine</option><option value="revista">Light magazine</option><option value="afiche-oscuro">Dark poster</option></select>
       </label>
-      <label>Your own image <input type="file" id="fBg" accept="image/*"></label>
+<label>Your own image <input type="file" id="fBg" accept="image/*"></label>
       <div class="row">Color <input type="color" id="bg" value="#00ff00"><button id="greenBg">Chroma green</button><button id="posterBg">Poster</button></div>
     </fieldset>
     <button class="wide" id="record">Record loop (1 full spin)</button>
@@ -210,7 +232,13 @@ const SHAPES = {
   cd:   { artW: 2.4, H: 2.4, D: 0.22, strip: 0.2 },
   game: { artW: 2.0, H: 2.8, D: 0.4,  strip: 0.16 },
   // funda de 314 mm; disco de 301 mm con centro de 100 mm
-  vinyl: { artW: 2.5, H: 2.5, D: 0.07, strip: 0 }
+  vinyl: { artW: 2.5, H: 2.5, D: 0.07, strip: 0 },
+  player: { artW: 1.8, H: 3, D: 0.22, strip: 0 },
+  polaroid: { artW: 2.5, H: 2.9, D: 0.04, strip: 0 },
+  cassette: { artW: 3.15, H: 2, D: 0.32, strip: 0 },
+  vhsbox: { artW: 1.7, H: 3, D: 0.46, strip: 0 },
+  vhs: { artW: 3.2, H: 1.76, D: 0.42, strip: 0 },
+  disc: { artW: 2.9, H: 2.9, D: 0.03, strip: 0 }
 };
 
 const canvas = $("view");
@@ -338,18 +366,363 @@ function addMesh(geometry, material, x, y, z, ry = 0) {
   return m;
 }
 
+// ---- reproductor portatil con rueda (dibujo propio, sin logos) ----
+function playerTexture(W, H, color, isBack) {
+  const px = (PIX[$("pix").value] || 640) * H / 2.2;        // pixeles de alto
+  const c = newCanvas(px * W / H, px), g = c.getContext("2d");
+  g.scale(c.width / 500, c.height / 833);                   // se dibuja sobre una plantilla de 500 x 833
+  const box = (x, y, w, h, r, fill) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); };
+  const disc = (x, y, r, fill) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = fill; g.fill(); };
+  const tri = (x, y, w, h) => { g.beginPath(); g.moveTo(x, y - h / 2); g.lineTo(x + w, y); g.lineTo(x, y + h / 2); g.fill(); };
+  const shine = g.createLinearGradient(0, 0, isBack ? 500 : 0, 833);
+  (isBack ? [[0, "#f6f8fa"], [0.3, "#9aa0a8"], [0.5, "#eef0f3"], [0.75, "#868c95"], [1, "#d5d9de"]]
+          : [[0, "rgba(255,255,255,.35)"], [0.5, "rgba(255,255,255,0)"], [1, "rgba(0,0,0,.18)"]]).forEach(([at, v]) => shine.addColorStop(at, v));
+  if (!isBack) box(0, 0, 500, 833, 44, color);
+  box(0, 0, 500, 833, 44, shine);
+
+  if (isBack) {                                             // metal liso: el sticker se agrega aparte
+    g.fillStyle = "#4c525b"; g.textAlign = "center"; g.font = 'bold 34px "Courier Prime", monospace';
+    g.fillText("LowDisKO", 250, 770);
+    return retroTexture(c);
+  }
+
+  box(32, 36, 436, 334, 16, "#25272a");                     // pantalla
+  box(40, 44, 420, 318, 8, "#0c0d0f");
+  const bar = g.createLinearGradient(0, 44, 0, 80);
+  bar.addColorStop(0, "#f4f6f8"); bar.addColorStop(1, "#aeb4bd");
+  box(40, 44, 420, 36, [8, 8, 0, 0], bar);
+  g.fillStyle = "#14161a"; g.font = "bold 22px Arial, sans-serif"; g.textAlign = "center"; g.fillText("Now Playing", 250, 70);
+  g.fillStyle = "#2f8f2f"; g.fillRect(418, 55, 30, 15); g.fillRect(448, 59, 4, 7);
+  const s = 236, x = 132, y = 86, fit = $("fit").value;
+  const k = (fit === "contain" ? Math.min : Math.max)(s / front.width, s / front.height);
+  const dw = fit === "stretch" ? s : front.width * k, dh = fit === "stretch" ? s : front.height * k;
+  g.save(); g.beginPath(); g.rect(x, y, s, s); g.clip();
+  g.drawImage(front, x + (s - dw) / 2, y + (s - dh) / 2, dw, dh);
+  g.restore();
+  box(70, 336, 360, 12, 6, "#5b616b"); box(70, 336, 150, 12, 6, "#3f9bff");
+  g.fillStyle = "rgba(255,255,255,.09)"; g.beginPath(); g.moveTo(300, 44); g.lineTo(460, 44); g.lineTo(460, 362); g.lineTo(210, 362); g.fill();
+
+  disc(250, 594, 157, "rgba(0,0,0,.22)"); disc(250, 594, 154, "#fbfcfd");   // rueda
+  disc(250, 594, 58, "rgba(0,0,0,.28)"); disc(250, 594, 55, color);
+  disc(250, 594, 55, "rgba(255,255,255,.12)");
+  g.fillStyle = "#9ba1a9"; g.font = "bold 27px Arial, sans-serif"; g.fillText("MENU", 250, 476);
+  tri(143, 594, -18, 22); tri(161, 594, -18, 22); g.fillRect(118, 583, 5, 22);     // anterior
+  tri(339, 594, 18, 22); tri(357, 594, 18, 22); g.fillRect(377, 583, 5, 22);       // siguiente
+  tri(225, 718, 20, 22); g.fillRect(256, 707, 7, 22); g.fillRect(269, 707, 7, 22); // play / pausa
+  return retroTexture(c);
+}
+
+function buildPlayer(W, H, D, color) {
+  const r = 0.16, b = 0.035, s = new THREE.Shape(), x = -W / 2, y = -H / 2;
+  s.moveTo(x + r, y);
+  s.lineTo(-x - r, y); s.quadraticCurveTo(-x, y, -x, y + r);
+  s.lineTo(-x, -y - r); s.quadraticCurveTo(-x, -y, -x - r, -y);
+  s.lineTo(x + r, -y); s.quadraticCurveTo(x, -y, x, -y - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  const body = new THREE.ExtrudeGeometry(s, { depth: D, curveSegments: 4, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 2 });
+  body.translate(0, 0, -D / 2);
+  addMesh(body, lambert({ color }), 0, 0, 0);
+  const z = D / 2 + b + 0.003;
+  for (const isBack of [false, true]) {
+    addMesh(new THREE.PlaneGeometry(W - b, H - b), lambert({ map: playerTexture(W, H, color, isBack), transparent: true, alphaTest: 0.5 }), 0, 0, isBack ? -z : z, isBack ? Math.PI : 0);
+  }
+  // conector de auriculares y boton de bloqueo arriba
+  addMesh(new THREE.CylinderGeometry(0.055, 0.055, 0.02, 10), lambert({ color: 0x1b1c1f }), -W * 0.3, H / 2 + 0.006, 0);
+  addMesh(new THREE.BoxGeometry(0.26, 0.03, 0.09), lambert({ color: 0x55585e }), W * 0.26, H / 2 + 0.008, 0);
+  if (sticker) {
+    const k = 0.62 / Math.max(sticker.width, sticker.height);
+    addMesh(new THREE.PlaneGeometry(sticker.width * k, sticker.height * k), lambert({ map: imageTexture(sticker, false), transparent: true, alphaTest: 0.1 }), 0, H * 0.1, -z - 0.005, Math.PI);
+  }
+}
+// ---- polaroid: foto cuadrada arriba y texto escrito abajo ----
+function polaroidTexture(W, H, color) {
+  const px = (PIX[$("pix").value] || 640) * 1.6;
+  const c = newCanvas(px * W / H, px), g = c.getContext("2d");
+  g.scale(c.width / 500, c.height / 580);                   // plantilla de 500 x 580
+  g.fillStyle = color; g.fillRect(0, 0, 500, 580);
+  const x = 24, y = 32, s = 452, fit = $("fit").value;
+  const k = (fit === "contain" ? Math.min : Math.max)(s / front.width, s / front.height);
+  const dw = fit === "stretch" ? s : front.width * k, dh = fit === "stretch" ? s : front.height * k;
+  g.fillStyle = "#121212"; g.fillRect(x, y, s, s);
+  g.save(); g.beginPath(); g.rect(x, y, s, s); g.clip();
+  g.drawImage(front, x + (s - dw) / 2, y + (s - dh) / 2, dw, dh);
+  g.restore();
+  // el texto se oscurece o se aclara segun el color del papel
+  const rgb = new THREE.Color(color).getHSL({}, THREE.SRGBColorSpace);
+  g.fillStyle = rgb.l > 0.45 ? "#161616" : "#f2f2f2";
+  g.font = "bold 34px Helvetica, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText($("polaroidText").value, 250, 532, 444);
+  return retroTexture(c);
+}
+
+function buildPolaroid(W, H, D, color) {
+  addMesh(new THREE.BoxGeometry(W, H, D), lambert({ color }), 0, 0, 0);
+  addMesh(new THREE.PlaneGeometry(W, H), lambert({ map: polaroidTexture(W, H, color) }), 0, 0, D / 2 + 0.003);
+  if (sticker) {                                            // abajo a la izquierda, como una etiqueta de archivo
+    const k = 0.42 / Math.max(sticker.width, sticker.height), sw = sticker.width * k, sh = sticker.height * k;
+    addMesh(new THREE.PlaneGeometry(sw, sh), lambert({ map: imageTexture(sticker, false), transparent: true, alphaTest: 0.1 }),
+      -W / 2 + 0.16 + sw / 2, -H / 2 + 0.03 + sh / 2, D / 2 + 0.008);
+  }
+}
+// ---- cassette personalizable; los carretes giran con la vuelta ----
+let reels = [];
+function cassetteTexture(color, side) {
+  const c = newCanvas((PIX[$("pix").value] || 640) * 2, (PIX[$("pix").value] || 640) * 2 * 285 / 449), g = c.getContext("2d");
+  g.scale(c.width / 449, c.height / 285);                   // plantilla de 449 x 285
+  const box = (x, y, w, h, r, fill) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); };
+  const disc = (x, y, r, fill) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = fill; g.fill(); };
+  const stripe = $("tapeColor").value, art = $("tapeArt").checked, img = side === "A" ? front : back;
+  box(0, 0, 449, 285, 11, color);
+
+  // etiqueta con las esquinas de arriba cortadas
+  g.save();
+  g.beginPath(); g.moveTo(42, 24); g.lineTo(408, 24); g.lineTo(426, 42); g.lineTo(426, 204); g.lineTo(24, 204); g.lineTo(24, 42); g.closePath(); g.clip();
+  g.fillStyle = "#ebe6df"; g.fillRect(24, 24, 402, 180);
+  if (art) {
+    const k = Math.max(402 / img.width, 180 / img.height);
+    g.drawImage(img, 225 - img.width * k / 2, 114 - img.height * k / 2, img.width * k, img.height * k);
+    g.fillStyle = "rgba(235,230,223,.92)"; g.fillRect(24, 24, 402, 58);
+  } else {
+    g.fillStyle = stripe; g.fillRect(24, 90, 402, 82);
+    g.fillStyle = "rgba(255,255,255,.7)";
+    for (let y = 114; y <= 146; y += 8) { g.fillRect(24, y, 60, 2); g.fillRect(365, y, 61, 2); }
+  }
+  g.restore();
+
+  g.textBaseline = "alphabetic";
+  g.fillStyle = stripe; g.fillRect(79, 55, 328, 2); g.fillRect(79, 75, 328, 2);
+  g.textAlign = "center"; g.font = "bold 27px Arial, sans-serif"; g.fillText($("tapeNum").value, 52, 64);
+  g.fillStyle = "#23242a"; g.textAlign = "left";
+  g.font = 'bold 22px "Courier Prime", "Courier New", monospace'; g.fillText($("tapeTitle").value, 86, 52, 316);
+  g.font = 'bold 16px "Courier Prime", "Courier New", monospace'; g.fillText($("tapeSub").value, 86, 72, 316);
+  g.textAlign = "center"; g.font = "bold 36px Georgia, serif"; g.lineWidth = 5; g.strokeStyle = stripe; g.fillStyle = "#fff";
+  for (const [t, x] of [[side, 58], ["90", 392]]) { g.strokeText(t, x, 143); g.fillText(t, x, 143); }
+
+  box(92, 94, 267, 72, 9, "#17171b");                       // ventana
+  box(173, 104, 104, 53, 4, "#f3f3f1");
+  g.save(); g.beginPath(); g.rect(173, 104, 104, 53); g.clip();
+  disc(146, 130, 58, "#2a1b17"); disc(304, 130, 58, "#2a1b17");
+  disc(146, 130, 40, "#f3f3f1"); disc(304, 130, 40, "#f3f3f1");
+  g.restore();
+  disc(131, 130, 30, "#050506"); disc(318, 130, 30, "#050506");
+
+  // zona inferior en relieve, agujeros y tornillos
+  g.beginPath(); g.moveTo(80, 214); g.lineTo(369, 214); g.lineTo(378, 285); g.lineTo(71, 285); g.closePath();
+  g.fillStyle = "rgba(255,255,255,.07)"; g.fill();
+  g.fillStyle = "rgba(255,255,255,.08)";
+  for (let y = 219; y < 284; y += 6) g.fillRect(84, y, 281, 2);
+  for (const [x, y] of [[115, 269], [161, 262], [289, 262], [335, 269]]) { disc(x, y, 11, "#55565e"); disc(x, y, 8.5, "#050506"); }
+  for (const [x, y] of [[14, 13], [435, 13], [14, 271], [435, 271], [224, 236]]) {
+    disc(x, y, 7, "#8d8f97"); disc(x, y, 4.5, "#3a3b42");
+    g.fillStyle = "#b9bbc2"; g.fillRect(x - 3.5, y - 1, 7, 2); g.fillRect(x - 1, y - 3.5, 2, 7);
+  }
+  return retroTexture(c);
+}
+
+function reelTexture() {
+  const c = newCanvas(96, 96), g = c.getContext("2d");
+  const disc = (r, fill) => { g.beginPath(); g.arc(48, 48, r, 0, Math.PI * 2); g.fillStyle = fill; g.fill(); };
+  disc(47, "#f4f4f2"); disc(29, "#050506");
+  g.fillStyle = "#f4f4f2";
+  for (let i = 0; i < 6; i++) { g.save(); g.translate(48, 48); g.rotate(i * Math.PI / 3); g.fillRect(-5, -31, 10, 13); g.restore(); }
+  return retroTexture(c);
+}
+
+function buildCassette(W, H, D, color) {
+  const shell = lambert({ color });
+  addMesh(new THREE.BoxGeometry(W - 0.02, H - 0.02, D), shell, 0, 0, 0);
+  const u = W / 449, z = D / 2 + 0.004;
+  for (const [side, dir] of [["A", 1], ["B", -1]]) {
+    const ry = dir > 0 ? 0 : Math.PI;
+    addMesh(new THREE.PlaneGeometry(W, H), lambert({ map: cassetteTexture(color, side), transparent: true, alphaTest: 0.5 }), 0, 0, dir * z, ry);
+    for (const x of [131, 318]) {
+      reels.push(addMesh(new THREE.PlaneGeometry(52 * u, 52 * u), lambert({ map: reelTexture(), transparent: true, alphaTest: 0.5 }),
+        dir * (x - 224.5) * u, (142.5 - 130) * u, dir * (z + 0.004), ry));
+    }
+  }
+  if (sticker) {
+    const k = 0.45 / Math.max(sticker.width, sticker.height);
+    addMesh(new THREE.PlaneGeometry(sticker.width * k, sticker.height * k), lambert({ map: imageTexture(sticker, false), transparent: true, alphaTest: 0.1 }),
+      (388 - 224.5) * u, (142.5 - 186) * u, z + 0.012);
+  }
+}
+// ---- VHS: caja de carton y cassette de video ----
+const lightInk = color => new THREE.Color(color).getHSL({}, THREE.SRGBColorSpace).l > 0.55 ? "#141414" : "#f2f2f2";
+
+// lienzo con plantilla propia, a la resolucion elegida en "pixelation"
+function vhsCanvas(w, h, paint) {
+  const k = (PIX[$("pix").value] || 640) * 1.8 / 520;
+  const c = newCanvas(w * k, h * k), g = c.getContext("2d");
+  g.scale(c.width / w, c.height / h);
+  paint(g);
+  return retroTexture(c);
+}
+
+const bigFont = px => `italic 900 ${px}px "Arial Black", Arial, sans-serif`;
+
+function buildVhsBox(W, H, D, color) {
+  const title = $("vhsTitle").value, sub = $("vhsSub").value, accent = $("vhsColor").value, ink = lightInk(color);
+  const fill = (g, w, h) => { g.fillStyle = color; g.fillRect(0, 0, w, h); g.textAlign = "center"; };
+  const cover = img => vhsCanvas(294, 520, g => {
+    fill(g, 294, 520);
+    const fit = $("fit").value, tall = img.width / img.height < 0.75;   // un afiche vertical ocupa toda la cara
+    const [x, y, w, h] = tall ? [0, 0, 294, 520] : [12, 104, 270, 330];
+    const k = (fit === "cover" || (fit === "auto" && tall) ? Math.max : Math.min)(w / img.width, h / img.height);
+    const dw = fit === "stretch" ? w : img.width * k, dh = fit === "stretch" ? h : img.height * k;
+    g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+    g.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+    g.restore();
+    if (tall) return;
+    g.fillStyle = ink; g.font = bigFont(34); g.fillText(title.toUpperCase(), 147, 66, 266);
+    g.fillStyle = accent; g.fillRect(12, 82, 270, 8); g.fillRect(12, 446, 270, 8);
+    g.fillStyle = ink; g.font = "bold 19px Arial, sans-serif"; g.fillText(sub, 147, 480, 266);
+    g.font = bigFont(22); g.fillText("VHS", 147, 508);
+  });
+  const spine = () => vhsCanvas(80, 520, g => {
+    fill(g, 80, 520);
+    g.fillStyle = accent; g.fillRect(0, 22, 80, 16); g.fillRect(0, 44, 80, 6);
+    g.fillStyle = ink; g.font = bigFont(18); g.fillText("VHS", 40, 496, 70);
+    g.translate(40, 260); g.rotate(Math.PI / 2); g.textBaseline = "middle";
+    g.font = bigFont(32); g.fillText(title.toUpperCase(), 0, 0, 380);
+  });
+  addMesh(new THREE.BoxGeometry(W, H, D),
+    [lambert({ map: spine() }), lambert({ map: spine() }), lambert({ color }), lambert({ color }), lambert({ map: cover(front) }), lambert({ map: cover(back) })], 0, 0, 0);
+  if (sticker) {
+    const k = 0.55 / Math.max(sticker.width, sticker.height), sw = sticker.width * k, sh = sticker.height * k;
+    addMesh(new THREE.PlaneGeometry(sw, sh), lambert({ map: imageTexture(sticker, false), transparent: true, alphaTest: 0.1 }),
+      W / 2 - sw / 2 - 0.07, H / 2 - sh / 2 - 0.07, D / 2 + 0.006);
+  }
+}
+
+function buildTape(W, H, D, color) {
+  const title = $("vhsTitle").value, sub = $("vhsSub").value, accent = $("vhsColor").value;
+  const face = isBack => vhsCanvas(520, 286, g => {
+    const box = (x, y, w, h, r, f) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = f; g.fill(); };
+    const disc = (x, y, r, f) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = f; g.fill(); };
+    const screw = (x, y) => { disc(x, y, 7, "#050506"); disc(x, y, 4, "#80838c"); };
+    box(0, 0, 520, 286, 8, color);
+    g.fillStyle = "rgba(255,255,255,.08)";
+    for (let y = 12; y < 44; y += 7) g.fillRect(20, y, 480, 2);
+    g.fillRect(0, 248, 520, 2);                                   // tapa de la cinta
+    g.fillStyle = "rgba(0,0,0,.3)"; g.fillRect(0, 250, 520, 36);
+    for (const [x, y] of [[16, 62], [504, 62], [16, 232], [504, 232], [260, 268]]) screw(x, y);
+    if (isBack) {
+      for (const x of [134, 386]) { disc(x, 150, 46, "rgba(255,255,255,.08)"); disc(x, 150, 30, "#050506"); }
+      return;
+    }
+    for (const x of [34, 354]) {                                   // ventanas
+      box(x, 68, 132, 150, 16, "#3a3c44"); box(x + 6, 74, 120, 138, 12, "#0b0b0e");
+      g.save(); g.beginPath(); g.roundRect(x + 6, 74, 120, 138, 12); g.clip();
+      disc(x + 66, 143, x < 200 ? 80 : 52, "#2e1f19");
+      g.restore();
+      disc(x + 66, 143, 36, "#050506");
+    }
+    box(180, 62, 160, 164, 6, "#ece8df");                          // etiqueta
+    g.fillStyle = accent; g.fillRect(180, 76, 160, 20); g.fillRect(180, 101, 160, 6); g.fillRect(180, 196, 160, 6);
+    g.textAlign = "center"; g.fillStyle = "#1d1e22";
+    g.font = 'bold 24px "Courier Prime", "Courier New", monospace'; g.fillText(title, 260, 142, 148);
+    g.font = 'bold 15px "Courier Prime", "Courier New", monospace'; g.fillText(sub, 260, 168, 148);
+    g.font = bigFont(20); g.fillText("VHS", 260, 220);
+  });
+  const shell = lambert({ color });
+  addMesh(new THREE.BoxGeometry(W - 0.02, H - 0.02, D), shell, 0, 0, 0);
+  const u = W / 520, z = D / 2 + 0.004;
+  for (const isBack of [false, true]) {
+    addMesh(new THREE.PlaneGeometry(W, H), lambert({ map: face(isBack), transparent: true, alphaTest: 0.5 }), 0, 0, isBack ? -z : z, isBack ? Math.PI : 0);
+  }
+  for (const x of [100, 420]) {
+    reels.push(addMesh(new THREE.PlaneGeometry(68 * u, 68 * u), lambert({ map: reelTexture(), transparent: true, alphaTest: 0.5 }), (x - 260) * u, 0, z + 0.004));
+  }
+  // etiqueta del lomo, en el canto de arriba
+  const top = addMesh(new THREE.PlaneGeometry(W * 0.72, D * 0.72), lambert({ map: vhsCanvas(380, 50, g => {
+    g.fillStyle = "#ece8df"; g.fillRect(0, 0, 380, 50);
+    g.fillStyle = accent; g.fillRect(0, 0, 22, 50); g.fillRect(358, 0, 22, 50);
+    g.fillStyle = "#1d1e22"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = 'bold 26px "Courier Prime", "Courier New", monospace'; g.fillText(title, 190, 27, 316);
+  }) }), 0, H / 2 - 0.006, 0);
+  top.rotation.x = -Math.PI / 2;
+  if (sticker) {
+    const k = 0.7 / Math.max(sticker.width, sticker.height);
+    addMesh(new THREE.PlaneGeometry(sticker.width * k, sticker.height * k), lambert({ map: imageTexture(sticker, false), transparent: true, alphaTest: 0.1 }), 0, 0, -z - 0.008, Math.PI);
+  }
+}
+// ---- CD suelto: la portada impresa en el disco, plata iridiscente atras ----
+function discTexture(isBack) {
+  const size = (PIX[$("pix").value] || 640) * 2;
+  const c = newCanvas(size, size), g = c.getContext("2d"), m = size / 2;
+  const ring = (r, width, color) => { g.strokeStyle = color; g.lineWidth = width; g.beginPath(); g.arc(m, m, r, 0, Math.PI * 2); g.stroke(); };
+  if (isBack) {
+    const iris = g.createConicGradient(-0.9, m, m);
+    ["#d9dde4", "#b9f0ff", "#c8ffd0", "#fff2a8", "#ffc2e4", "#cbb8ff", "#d9dde4", "#9ea4ae", "#eef0f4", "#d9dde4", "#b9f0ff", "#fff2a8", "#ffc2e4", "#d9dde4", "#9ea4ae", "#d9dde4"]
+      .forEach((v, i, all) => iris.addColorStop(i / (all.length - 1), v));
+    g.fillStyle = iris; g.fillRect(0, 0, size, size);
+    for (let r = m * 0.38; r < m * 0.97; r += m * 0.04) ring(r, size / 400, "rgba(90,95,110,.22)");
+  } else {
+    const fit = $("fit").value, k = (fit === "contain" ? Math.min : Math.max)(size / front.width, size / front.height);
+    const dw = fit === "stretch" ? size : front.width * k, dh = fit === "stretch" ? size : front.height * k;
+    g.fillStyle = "#d9dde4"; g.fillRect(0, 0, size, size);
+    g.drawImage(front, m - dw / 2, m - dh / 2, dw, dh);
+  }
+  // centro transparente y borde del disco
+  g.fillStyle = "#c3c8d1"; g.beginPath(); g.arc(m, m, m * 0.3, 0, Math.PI * 2); g.fill();
+  ring(m * 0.3, m * 0.012, "#f4f6f9"); ring(m * 0.22, m * 0.035, "#e6e9ee"); ring(m * 0.135, m * 0.02, "#8d939e");
+  ring(m * 0.988, m * 0.024, "#dfe3ea");
+  return retroTexture(c);
+}
+
+function buildDisc(R, D) {
+  const hole = R * 0.125;
+  for (const isBack of [false, true]) {
+    addMesh(new THREE.RingGeometry(hole, R, 48), lambert({ map: discTexture(isBack) }), 0, 0, (isBack ? -1 : 1) * D / 2, isBack ? Math.PI : 0);
+  }
+  for (const r of [R, hole]) {                              // canto de afuera y del agujero
+    const edge = new THREE.CylinderGeometry(r, r, D, 48, 1, true);
+    edge.rotateX(Math.PI / 2);
+    addMesh(edge, lambert({ color: 0xd5dbe6, side: THREE.DoubleSide }), 0, 0, 0);
+  }
+}
 function rebuild() {
   if (!front || !back || !label) return;
   spin.traverse(o => { if (o.isMesh) { o.geometry.dispose(); [].concat(o.material).forEach(m => { m.map && m.map.dispose(); m.dispose(); }); } });
   spin.clear();
+  reels = [];
 
   const vinyl = $("shape").value === "vinyl";
-  $("vinylOpts").hidden = !vinyl;
+  $("vinylOpts").hidden = $("centerRow").hidden = !vinyl;
+  // solo se piden las imagenes que usa el objeto elegido
+  const obj = $("shape").value, usesCovers = obj !== "vhs" && (obj !== "cassette" || $("tapeArt").checked);
+  $("frontRow").hidden = !usesCovers;
+  $("backRow").hidden = !usesCovers || ["player", "polaroid", "disc"].includes(obj);
+  $("stickerRow").hidden = obj === "disc";
+  $("polaroidOpts").hidden = $("shape").value !== "polaroid";
+  $("tapeOpts").hidden = $("shape").value !== "cassette";
+  $("vhsOpts").hidden = !$("shape").value.startsWith("vhs");
   const { artW, H, D, strip } = SHAPES[$("shape").value];
   const W = artW + strip, x0 = -W / 2;
   const totalW = vinyl ? W + Number($("out").value) / 100 * H * 301 / 314 : W;
   shadow.userData.base = -H / 2 - 0.34;
-  shadow.scale.setScalar(totalW * 0.46);
+  shadow.userData.size = totalW * 0.46;
+  if ($("shape").value === "disc") { buildDisc(H / 2, D); return; }
+  if ($("shape").value.startsWith("vhs")) {
+    if (!manualColor) $("plastic").value = "#17181d";
+    ($("shape").value === "vhs" ? buildTape : buildVhsBox)(W, H, D, $("plastic").value);
+    return;
+  }
+  if ($("shape").value === "cassette") {
+    if (!manualColor) $("plastic").value = "#1c1c22";
+    buildCassette(W, H, D, $("plastic").value);
+    return;
+  }
+  if ($("shape").value === "polaroid") {
+    if (!manualColor) $("plastic").value = "#eeece4";
+    buildPolaroid(W, H, D, $("plastic").value);
+    return;
+  }
+  if ($("shape").value === "player") {
+    if (!manualColor) $("plastic").value = "#c9cbce";
+    buildPlayer(W, H, D, $("plastic").value);
+    return;
+  }
   if (!manualColor) $("plastic").value = edgeColor(front, "bottom" );
   const color = $("plastic").value;
   const edge = side => manualColor ? color : edgeColor(front, side);
@@ -359,8 +732,9 @@ function rebuild() {
   const sideMat = side => manualColor
     ? lambert({ map: sideTexture(color, shade(color, 0.6)) })
     : lambert({ map: sideTexture(edge(side), shade(edge(side), 0.6)) });
-  addMesh(new THREE.BoxGeometry(W, H, D),
-    [sideMat("right"), sideMat("left"), sideMat("top"), sideMat("bottom"), lambert({ color }), lambert({ color })], 0, 0, 0);
+  // el cuerpo no se mete en la bandeja lateral: si comparten caras, el color del plastico la pisa
+  addMesh(new THREE.BoxGeometry(artW, H, D),
+    [sideMat("right"), sideMat("left"), sideMat("top"), sideMat("bottom"), lambert({ color }), lambert({ color })], x0 + strip + artW / 2, 0, 0);
 
   const z = D / 2;
   addMesh(new THREE.PlaneGeometry(artW, H), lambert({ map: faceTexture(front, artW, H) }), x0 + strip + artW / 2, 0, z + 0.004);
@@ -388,7 +762,7 @@ function rebuild() {
   }
 
   // bandeja lateral de plástico oscuro, con estrías, en ambas caras
-  const dark = lambert({ color: 0x22242c, transparent: true, opacity: 0.92 });
+  const dark = lambert({ color: 0x22242c });
   addMesh(new THREE.BoxGeometry(strip, H, D + 0.03), dark, x0 + strip / 2, 0, 0);
   const ridge = lambert({ color: 0x777d8c });
   for (let i = 0; i < 17; i++) {
@@ -466,6 +840,12 @@ overScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicM
 })));
 
 function draw() {
+  // flotado de item de videojuego: sigue a la vuelta (3 subidas por giro), asi el loop cierra
+  const lift = $("float").checked ? Math.sin(spin.rotation.y * 3) * Number($("floatH").value) : 0;
+  spin.position.y = lift;
+  shadow.scale.setScalar((shadow.userData.size || 1) * (1 - lift * 0.9));   // cuanto mas alto, mas chica y suave la sombra
+  shadow.material.opacity = Number($("shadowAlpha").value) * (1 - lift * 1.6);
+  for (const m of reels) m.rotation.z = -spin.rotation.y * 3;   // vueltas enteras: el loop cierra
   const lines = Number($("jaggy").value);
   if (!lines) { renderer.render(scene, camera); return; }
   const width = Math.round(lines * 16 / 9);
@@ -514,6 +894,7 @@ for (const [id, which] of [["fFront", "front"], ["fBack", "back"], ["fLabel", "l
   $(id).onchange = e => { const f = e.target.files[0]; if (f) setImage(which, URL.createObjectURL(f)); };
 }
 $("shape").onchange = $("fit").onchange = rebuild;
+$("polaroidText").oninput = $("tapeTitle").oninput = $("tapeSub").oninput = $("tapeNum").oninput = $("tapeColor").oninput = $("tapeArt").onchange = $("vhsTitle").oninput = $("vhsSub").oninput = $("vhsColor").oninput = rebuild;
 $("pix").oninput = () => { refreshLabels(); rebuild(); };
 $("speed").oninput = $("tilt").oninput = refreshLabels;
 $("plastic").oninput = () => { manualColor = true; rebuild(); };
@@ -524,7 +905,7 @@ $("autoColor").onclick = () => { manualColor = false; rebuild(); };
 
 $("record").onclick = startRecording;
 $("hide").onclick = () => document.body.classList.add("hidden");
-addEventListener("keydown", e => { if (e.key.toLowerCase() !== "h" || recording) return;
+addEventListener("keydown", e => { if (e.key.toLowerCase() !== "h" || recording || e.target.matches?.("input[type=text]")) return;
   if (document.body.classList.contains("closed")) document.body.classList.remove("closed", "hidden");
   else document.body.classList.toggle("hidden"); });
 
@@ -578,82 +959,6 @@ function darkPoster() {
   return c;
 }
 
-function poster() {
-  const c = newCanvas(1920, 1080), g = c.getContext("2d");
-  const AZUL = "#0a14d6", LILA = "#8f97ee";
-  const rect = (x, y, w, h, color) => { g.fillStyle = color; g.fillRect(x, y, w, h); };
-  const circle = (x, y, r, fill, stroke, line = 2) => {
-    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
-    if (fill) { g.fillStyle = fill; g.fill(); }
-    if (stroke) { g.strokeStyle = stroke; g.lineWidth = line; g.stroke(); }
-  };
-  const dots = (x, y, w, h, step, r, color) => { for (let j = y; j <= y + h; j += step) for (let i = x; i <= x + w; i += step) circle(i, j, r, color); };
-  const checker = (x, y, s, rows) => rows.forEach((row, j) => [...row].forEach((v, i) => { if (v === "1") rect(x + i * s, y + j * s, s, s, AZUL); }));
-  const text = (t, x, y, font, color) => { g.font = font; g.fillStyle = color; g.fillText(t, x, y); };
-  const tag = (t, x, y) => { g.font = 'bold 26px "Courier New", monospace'; const w = g.measureText(t).width + 24; rect(x, y, w, 36, AZUL); g.fillStyle = "#fff"; g.fillText(t, x + 12, y + 27); };
-
-  rect(0, 0, 1920, 1080, "#f1f1f5");
-  rect(0, 0, 90, 1080, AZUL);
-  rect(1500, 780, 420, 300, AZUL);
-
-  // líneas orbitales finas
-  g.strokeStyle = AZUL; g.lineWidth = 1.5;
-  for (const [x, y, rx, ry, rot] of [[960, 540, 1100, 330, -0.35], [960, 540, 820, 500, 0.5], [1500, 250, 700, 260, 0.2], [380, 900, 620, 240, -0.6]]) {
-    g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); g.stroke();
-  }
-
-  // cajas con trama de puntos
-  rect(520, 190, 640, 720, "rgba(255,255,255,.75)");
-  dots(532, 202, 616, 696, 17, 2.2, AZUL);
-  g.strokeStyle = AZUL; g.lineWidth = 3; g.strokeRect(520, 190, 640, 720);
-  rect(1100, 420, 330, 560, "rgba(143,151,238,.45)"); g.strokeRect(1100, 420, 330, 560);
-
-  // círculo lila con anillos
-  circle(1640, 900, 330, LILA, AZUL, 22);
-  circle(1640, 900, 385, null, AZUL, 3);
-  g.strokeStyle = AZUL; g.lineWidth = 8; g.beginPath(); g.ellipse(1650, 860, 210, 66, -0.25, 0, Math.PI * 2); g.stroke();
-
-  // planeta gris con estrella de cuatro puntas
-  circle(360, 330, 150, "#6d6d76");
-  g.strokeStyle = "#fff"; g.lineWidth = 6;
-  for (const s of [1, 0.86]) { g.beginPath(); g.ellipse(360, 340, 235 * s, 68 * s, -0.32, 0, Math.PI * 2); g.stroke(); }
-  g.beginPath(); g.moveTo(385, 200);
-  g.quadraticCurveTo(400, 300, 490, 318); g.quadraticCurveTo(400, 336, 385, 440);
-  g.quadraticCurveTo(370, 336, 280, 318); g.quadraticCurveTo(370, 300, 385, 200);
-  g.fillStyle = "#fff"; g.fill(); g.strokeStyle = AZUL; g.lineWidth = 3; g.stroke();
-
-  // pájaros geométricos
-  const bird = (x, y, s, fill, flip = 1) => {
-    g.save(); g.translate(x, y); g.scale(s * flip, s); g.beginPath();
-    [[-70, 6], [-28, -4], [-40, -58], [6, -14], [34, -20], [52, -10], [34, -2], [22, 14], [64, 46], [8, 26], [-24, 24], [-52, 36], [-40, 12]]
-      .forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py));
-    g.closePath(); g.fillStyle = fill; g.fill(); g.strokeStyle = AZUL; g.lineWidth = 3 / s; g.stroke(); g.restore();
-  };
-  bird(230, 640, 1.3, "#fff"); bird(400, 790, .8, "#fff"); bird(1480, 420, 1.1, AZUL, -1);
-  bird(1640, 560, 1.4, "#fff", -1); bird(1380, 660, .7, "#fff", -1); bird(330, 130, .9, "#fff");
-
-  // damero pixelado
-  checker(120, 800, 34, ["0111100000", "1010111000", "0101010111", "0010101010", "0001110100"]);
-  checker(1460, 40, 26, ["000111111", "001010101", "111101010", "101010000"]);
-
-  // bloques, barras y etiquetas
-  rect(130, 56, 330, 40, "#101018"); rect(200, 110, 380, 16, "#6d6d76");
-  rect(940, 940, 460, 62, "#101018");
-  rect(1180, 300, 280, 56, AZUL); dots(1330, 312, 110, 32, 16, 3, "#fff");
-  rect(470, 700, 190, 30, AZUL); rect(560, 660, 44, 30, AZUL);
-  dots(120, 480, 190, 70, 17, 3, AZUL);
-  circle(1090, 130, 44, "#fff", AZUL, 3);
-  for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) text("×", 1082 + i * 22, 138 + j * 22, "bold 26px monospace", AZUL);
-  tag("SIDE A", 150, 190); tag("LOOP 360°", 1190, 200); tag("PIXEL", 700, 130);
-  for (const [x, y] of [[110, 420], [700, 1010], [1440, 130], [1850, 430], [820, 80]]) text("{+}", x, y, "bold 30px monospace", AZUL);
-  text("spinning on loop,", 150, 1035, 'italic 34px "Times New Roman", serif', "#101018");
-  text("one turn at a time", 405, 1035, 'italic 34px "Times New Roman", serif', "#101018");
-
-  // grano
-  for (let i = 0; i < 9000; i++) rect((i * 733) % 1920, (i * 397 + (i % 13) * 71) % 1080, 2, 2, "rgba(16,16,24,.07)");
-  return c;
-}
-
 // ---- fondos: afiche, foto, imagen propia o color (van dentro del canvas, así salen en el video) ----
 let posterDark = false, dark = true, theme = "revista", bgMode = "poster", bgSource = null, bgTexture = null;
 function showBackground(source) {
@@ -690,7 +995,7 @@ function magazine() {
   return c;
 }
 
-const currentPoster = () => theme === "revista" ? magazine() : posterDark ? darkPoster() : poster();
+const currentPoster = () => theme === "revista" ? magazine() : darkPoster();
 
 // el botón queda justo donde va la O del logo; usa posiciones de maquetado, que las animaciones no alteran
 function placeOpener() {

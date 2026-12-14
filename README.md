@@ -26,7 +26,7 @@ Nothing to install. Just open it.
 - **Pick a format:** CD, game case or vinyl with the record peeking out.
 - **Play with the look:** how pixelated it gets, how jagged the edges are and the plastic color.
 - **Control the motion:** speed, tilt and, if you want, a little shadow underneath.
-- **Change the background:** dark magazine (the default), light magazine, blue poster, a solid color, chroma green or your own image.
+- **Change the background:** dark magazine (the default), light magazine, blue poster, dark poster, a solid color, chroma green or your own image.
 
 ## How do I get the video?
 
@@ -47,7 +47,7 @@ It's exactly one spin, made to loop.
 - Your images aren't uploaded anywhere: everything runs in your browser.
 - It works on desktop and has a phone layout. It hasn't been tested on a real phone yet.
 - It needs an internet connection, since it uses [Three.js](https://threejs.org/).
-- The sample covers are from *Unhappy Refrain* by wowaka. They belong to their authors, not to me.
+- The sample images are the back of Weezer's *Blue Album* and a drawn take on its front cover. They belong to their respective authors.
 
 ## Follow me
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LowDisKO</title>
+<title>LowMedia</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,700&display=swap">
 <style>
@@ -383,7 +383,7 @@ function playerTexture(W, H, color, isBack) {
 
   if (isBack) {                                             // metal liso: el sticker se agrega aparte
     g.fillStyle = "#4c525b"; g.textAlign = "center"; g.font = 'bold 34px "Courier Prime", monospace';
-    g.fillText("LowDisKO", 250, 770);
+    g.fillText("LowMedia", 250, 770);
     return retroTexture(c);
   }
 
@@ -625,7 +625,7 @@ function buildVhsBox(W, H, D, color) {
     vhsMark(g, 55, 396);
     g.font = font(17, "900"); g.fillText("Hi-Fi", 118, 394); g.font = font(9); g.fillText("STEREO", 118, 408);
     g.lineWidth = 2; g.strokeRect(152, 384, 34, 24); g.font = font(14); g.fillText("4:3", 169, 401);
-    g.textAlign = "left"; g.font = font(9); g.fillText("Distributed by LowDisKO", 30, 432);
+    g.textAlign = "left"; g.font = font(9); g.fillText("Distributed by LowMedia", 30, 432);
     g.globalAlpha = 0.6;
     [160, 148, 164, 132, 156, 96].forEach((w, i) => g.fillRect(30, 442 + i * 9, w, 3));
     g.globalAlpha = 1;
@@ -639,7 +639,7 @@ function buildVhsBox(W, H, D, color) {
   const spine = seed => vhsCanvas(80, 520, g => {
     fill(g, 80, 520);
     g.beginPath(); g.arc(40, 34, 21, 0, Math.PI * 2); g.fill();
-    g.fillStyle = color; g.font = font(14, "900"); g.fillText("LDK", 40, 39);
+    g.fillStyle = color; g.font = font(14, "900"); g.fillText("LM", 40, 39);
     g.fillStyle = ink; vhsMark(g, 40, 82);
     g.save(); g.translate(40, 264); g.rotate(-Math.PI / 2);
     g.textAlign = "center"; g.font = font(25, "900"); g.fillText(title, 0, 3, 290);
@@ -650,8 +650,9 @@ function buildVhsBox(W, H, D, color) {
   });
 
   const edge = lambert({ color });
+  // el costado derecho (+x) va liso: un solo lomo
   addMesh(new THREE.BoxGeometry(W, H, D),
-    [lambert({ map: spine(5) }), lambert({ map: spine(17) }), edge, edge.clone(), lambert({ map: front_ }), lambert({ map: back_ })], 0, 0, 0);
+    [lambert({ map: vhsCanvas(80, 520, g => { fill(g, 80, 520); plasticWrap(g, 80, 520, 5); }) }), lambert({ map: spine(17) }), edge, edge.clone(), lambert({ map: front_ }), lambert({ map: back_ })], 0, 0, 0);
   if (sticker) {
     const k = 0.55 / Math.max(sticker.width, sticker.height), sw = sticker.width * k, sh = sticker.height * k;
     addMesh(new THREE.PlaneGeometry(sw, sh), lambert({ map: imageTexture(sticker, false), transparent: true, alphaTest: 0.1 }),
@@ -883,7 +884,7 @@ function startRecording() {
     const url = URL.createObjectURL(new Blob(chunks, { type }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "lowdisko_loop." + (type.startsWith("video/mp4") ? "mp4" : "webm");
+    a.download = "lowmedia_loop." + (type.startsWith("video/mp4") ? "mp4" : "webm");
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
     stream.getTracks().forEach(t => t.stop());
@@ -975,7 +976,7 @@ addEventListener("keydown", e => { if (e.key.toLowerCase() !== "h" || recording 
   if (document.body.classList.contains("closed")) document.body.classList.remove("closed", "hidden");
   else document.body.classList.toggle("hidden"); });
 
-// ---- marca: "lowdisk" + una O que es un CD en pixel art ----
+// ---- marca: "lowmedia" + un CD en pixel art ----
 function pixelCD(n = 24, ink = "#0a14d6") {
   const c = newCanvas(n, n), g = c.getContext("2d"), m = (n - 1) / 2;
   const revista = theme === "revista";
@@ -999,10 +1000,10 @@ function logoCanvas(px, ink = "#0a14d6") {
   const font = `bold ${px}px "Courier Prime", "Courier New", monospace`;
   const probe = newCanvas(1, 1).getContext("2d");
   probe.font = font;
-  const textW = Math.ceil(probe.measureText("LowDisK").width), cd = theme === "revista" ? 13 * Math.max(1, Math.round(px * 0.76 / 13)) : Math.round(px * 0.72);
+  const textW = Math.ceil(probe.measureText("LowMedia").width), cd = theme === "revista" ? 13 * Math.max(1, Math.round(px * 0.76 / 13)) : Math.round(px * 0.72);
   const c = newCanvas(textW + cd + px * 0.12, px * 1.15), g = c.getContext("2d"), base = px * 0.86;
   g.font = font; g.fillStyle = ink; g.textBaseline = "alphabetic";
-  g.fillText("LowDisK", 0, base);
+  g.fillText("LowMedia", 0, base);
   g.imageSmoothingEnabled = false;
   c.cdBox = { x: Math.round(textW + px * 0.06), y: Math.round(base - cd), size: cd };
   g.drawImage(pixelCD(theme === "revista" ? 13 : 24, ink), Math.round(textW + px * 0.06), Math.round(base - cd), cd, cd);

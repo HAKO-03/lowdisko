@@ -34,7 +34,7 @@ Nothing to install. Just open it.
 1. Choose what spins.
 2. Load your images and set it up the way you like.
 3. Hit **Record loop**.
-4. Wait while it renders. An MP4 (1080p, 60 fps) downloads on its own. In browsers that can't build it, you may get a WebM instead: keep the tab open while it records.
+4. Wait while it renders. An MP4 (1080p, 60 fps) downloads on its own. If your browser can't encode H.264 by itself, the page loads its own encoder and takes a bit longer.
 
 It's exactly one spin, made to loop.
 

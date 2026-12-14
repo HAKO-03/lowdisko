@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5 (2026-12-14)
+
+- LowDisKO is now called LowMedia. The CD in the logo stays, and the link is the same.
+- The downloaded video is now called lowmedia_loop.
+- The VHS box has a single spine.
+
 ## 1.4 (2026-12-14)
 
 - New VHS box: wrinkled plastic wrap, printed spine, back panel with barcode and a round badge.

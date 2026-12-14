@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6 (2026-12-14)
+
+- The loop is now rendered frame by frame into an MP4 (1080p, 60 fps), also in Firefox.
+
 ## 1.5 (2026-12-14)
 
 - LowDisKO is now called LowMedia. The CD in the logo stays, and the link is the same.
